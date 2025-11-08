@@ -1,0 +1,21 @@
+{
+  "name": "fightvault",
+  "version": "1.0.0",
+  "description": "Privacy-preserving UFC betting platform with FHE encryption",
+  "scripts": {
+    "compile": "hardhat compile",
+    "deploy": "hardhat run scripts/deploy.cjs --network sepolia",
+    "test": "hardhat test"
+  },
+  "dependencies": {
+    "ethers": "^6.13.0",
+    "dotenv": "^16.4.5"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^4.0.0",
+    "@nomicfoundation/hardhat-ethers": "^3.0.0",
+    "@fhevm/solidity": "^0.9.1",
+    "@fhevm/mock-utils": "0.3.0-0",
+    "hardhat": "^2.19.0"
+  }
+}
