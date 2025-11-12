@@ -1,0 +1,144 @@
+import { useState } from "react";
+import { FightCard } from "@/components/FightCard";
+import { Button } from "@/components/ui/button";
+import { Wallet, Shield } from "lucide-react";
+import { toast } from "sonner";
+import fighter1 from "@/assets/fighter-1.jpg";
+import fighter2 from "@/assets/fighter-2.jpg";
+
+const Index = () => {
+  const [isConnected, setIsConnected] = useState(false);
+
+  const handleConnectWallet = () => {
+    setIsConnected(true);
+    toast.success("钱包已连接");
+  };
+
+  const handleBet = (fighterId: number, amount: number) => {
+    if (!isConnected) {
+      toast.error("请先连接钱包");
+      return;
+    }
+    toast.success(`成功押注 ${amount} ETH`, {
+      description: `您已押注选手 #${fighterId}`,
+    });
+  };
+
+  const mockFight = {
+    fighter1: {
+      id: 1,
+      name: "雷霆铁拳",
+      image: fighter1,
+      odds: "1.85",
+      totalBets: 125.5,
+    },
+    fighter2: {
+      id: 2,
+      name: "闪电战神",
+      image: fighter2,
+      odds: "2.10",
+      totalBets: 98.3,
+    },
+    matchTitle: "世界冠军争夺战",
+  };
+
+  return (
+    <div className="min-h-screen relative overflow-hidden">
+      {/* Video Background */}
+      <div className="fixed inset-0 z-0">
+        <video
+          autoPlay
+          loop
+          muted
+          playsInline
+          className="w-full h-full object-cover"
+        >
+          <source
+            src="https://hhr2x0it6lgt6k2a.public.blob.vercel-storage.com/landing/fight-landing.mp4"
+            type="video/mp4"
+          />
+        </video>
+        <div className="absolute inset-0 bg-black/70 backdrop-blur-sm" />
+      </div>
+
+      {/* Content */}
+      <div className="relative z-10">
+        {/* Header */}
+        <header className="container mx-auto px-4 py-6">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-3">
+              <Shield className="w-10 h-10 text-primary" />
+              <div>
+                <h1 className="text-3xl font-black text-primary text-glow">
+                  格斗竞技链
+                </h1>
+                <p className="text-xs text-muted-foreground flex items-center gap-1">
+                  <span className="inline-block w-2 h-2 bg-primary rounded-full animate-pulse" />
+                  基于FHE全同态加密技术
+                </p>
+              </div>
+            </div>
+            
+            <Button
+              onClick={handleConnectWallet}
+              className="fight-glow bg-primary hover:bg-primary/90"
+              disabled={isConnected}
+            >
+              <Wallet className="w-4 h-4 mr-2" />
+              {isConnected ? "已连接" : "连接钱包"}
+            </Button>
+          </div>
+        </header>
+
+        {/* Main Content */}
+        <main className="container mx-auto px-4 py-12">
+          <div className="max-w-6xl mx-auto space-y-12">
+            {/* Hero Section */}
+            <div className="text-center space-y-4 animate-slide-up">
+              <h2 className="text-5xl md:text-7xl font-black text-primary text-glow">
+                巅峰对决
+              </h2>
+              <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
+                去中心化拳击博彩平台，使用全同态加密技术保护您的隐私
+              </p>
+            </div>
+
+            {/* Fight Cards */}
+            <div className="space-y-8">
+              <FightCard
+                fighter1={mockFight.fighter1}
+                fighter2={mockFight.fighter2}
+                matchTitle={mockFight.matchTitle}
+                onBet={handleBet}
+              />
+            </div>
+
+            {/* Info Cards */}
+            <div className="grid md:grid-cols-3 gap-6 mt-16">
+              <div className="bg-card/50 backdrop-blur-sm p-6 rounded-lg border border-primary/30">
+                <h3 className="text-xl font-bold text-primary mb-2">🔐 隐私保护</h3>
+                <p className="text-sm text-muted-foreground">
+                  采用FHE全同态加密技术，确保您的投注信息完全保密
+                </p>
+              </div>
+              <div className="bg-card/50 backdrop-blur-sm p-6 rounded-lg border border-primary/30">
+                <h3 className="text-xl font-bold text-primary mb-2">⚡ 即时结算</h3>
+                <p className="text-sm text-muted-foreground">
+                  智能合约自动执行，比赛结束后即时分发奖金
+                </p>
+              </div>
+              <div className="bg-card/50 backdrop-blur-sm p-6 rounded-lg border border-primary/30">
+                <h3 className="text-xl font-bold text-primary mb-2">🌐 去中心化</h3>
+                <p className="text-sm text-muted-foreground">
+                  完全基于区块链，无需信任第三方，公平透明
+                </p>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+  );
+};
+
+export default Index;
